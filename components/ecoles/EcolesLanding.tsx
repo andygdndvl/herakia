@@ -48,20 +48,20 @@ function Hero() {
             'radial-gradient(closest-side, rgb(var(--green-primary) / 0.18), rgb(var(--green-primary) / 0.04) 60%, transparent)',
         }}
       />
-      <div ref={ref} className="relative mx-auto max-w-4xl text-center">
+      <div ref={ref} className="relative mx-auto max-w-5xl text-center">
         <p data-reveal className="eyebrow">
           Écoles privées en alternance · CFA
         </p>
-        <h1 data-reveal className="h-display mt-6 text-[clamp(2.25rem,5.2vw,4.75rem)]">
-          Rendez du temps à vos équipes{' '}
-          <span className="text-green-primary">admissions et alternance.</span>
+        <h1 data-reveal className="h-display mt-6 text-[clamp(2.25rem,4.6vw,4rem)]">
+          Rendez <span className="text-green-primary">des <span className="whitespace-nowrap">dizaines d’heures</span></span> à vos équipes admissions et
+          pédagogiques.
         </h1>
         <p
           data-reveal
           className="mx-auto mt-8 max-w-2xl font-sans text-lg leading-relaxed text-text-secondary text-balance md:text-xl"
         >
-          Nous mettons en place des agents IA qui prennent en charge le suivi des candidatures, les relances et
-          la paperasse de l’alternance, pour que vos équipes se consacrent aux candidats et aux entreprises.
+          Relances de candidats, dossiers incomplets, contrats d’apprentissage, planning : nos agents IA prennent le
+          répétitif. Vos équipes, elles, se consacrent aux candidats, aux apprenants et aux entreprises.
         </p>
         <div data-reveal className="mt-10 flex justify-center">
           <Button href={ANCRE_FORMULAIRE} variant="primary" size="lg" onClick={onCta('hero')}>
