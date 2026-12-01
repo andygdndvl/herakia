@@ -84,18 +84,16 @@ export async function generateMetadata({
         'max-snippet': -1,
       },
     },
+    // Ni titre, ni description, ni URL ici : posés au niveau du layout, ils s'appliquaient à toutes
+    // les pages (un lien /offres partagé s'affichait avec le titre et l'adresse de l'accueil). Les
+    // réseaux reprennent alors le <title>, la meta description et l'URL canonique de chaque page.
     openGraph: {
-      title: dict.meta.home.title,
-      description: dict.meta.home.description,
-      url: `${SITE}/${lang}`,
       siteName: 'Herakia',
       locale: ogLocale,
       type: 'website',
     },
     twitter: {
       card: 'summary_large_image',
-      title: dict.meta.home.title,
-      description: dict.meta.home.description,
     },
     alternates: {
       canonical: `/${lang}`,

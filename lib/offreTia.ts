@@ -16,6 +16,12 @@ export const PRICE_MONTHLY = 79;
  */
 export const TIA_WAITLIST = true;
 
+/**
+ * Carte Tia sur la page Offres. Masquée depuis le 01/12/2026 : l'offre mise en avant est l'agence
+ * sur mesure. Les pages métiers de Tia restent accessibles par lien direct.
+ */
+export const TIA_ON_OFFRES = false;
+
 /** Vrai tant que DEMO_PHONE contient encore le placeholder (des « X »). */
 export const isDemoPhonePlaceholder = /x/i.test(DEMO_PHONE);
 

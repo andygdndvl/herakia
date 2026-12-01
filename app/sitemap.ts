@@ -28,7 +28,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
   const listed: string[] = [...paths, ...metiers];
 
-  return listed.flatMap((path) =>
+  // Page /ecoles : français seulement (/en/ecoles redirige vers /fr/ecoles).
+  const ecoles: MetadataRoute.Sitemap = [
+    { url: `${SITE}/fr/ecoles`, lastModified, changeFrequency: 'monthly', priority: 0.8 },
+  ];
+
+  return [...listed.flatMap((path) =>
     locales.map((lang) => ({
       url: `${SITE}/${lang}${path}`,
       lastModified,
@@ -41,5 +46,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
         },
       },
     })),
-  );
+  ), ...ecoles];
 }

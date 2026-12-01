@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/Button';
 import { useLang, localize } from '@/components/i18n/LangProvider';
 import { trackEvent } from '@/lib/gtag';
 import { SmsExample } from '@/components/metiers/SmsExample';
-import { PRICE_MONTHLY, demoHref, euros } from '@/lib/offreTia';
+import { PRICE_MONTHLY, TIA_ON_OFFRES, demoHref, euros } from '@/lib/offreTia';
 
 /**
  * Prix d'orientation des formules sur mesure (« projets typiques dès … »), en euros. Ce sont des
@@ -48,9 +48,9 @@ interface Formule {
 const TEXT = {
   fr: {
     badge: 'Nos formules',
-    titleLead: 'Un agent ',
-    titleAccent: 'prêt à l’emploi',
-    titleTail: ', ou un projet sur mesure.',
+    titleLead: 'Des projets ',
+    titleAccent: 'sur mesure',
+    titleTail: ', pensés pour votre activité.',
     subtitle:
       "De l'audit initial au système complet, chaque formule est calibrée sur votre organisation — jamais un produit sur étagère.",
     highlightBadge: 'Conseillé pour démarrer',
@@ -58,7 +58,7 @@ const TEXT = {
     readyTitle: 'Prêt à l’emploi',
     readyIntro: 'Un seul agent pour le téléphone, les messages, les rendez-vous et les relances.',
     customTitle: 'Sur mesure',
-    customIntro: 'Pour aller plus loin : un projet conçu avec vous, à partir de votre organisation.',
+    customIntro: 'Chaque projet est conçu avec vous, à partir de votre organisation.',
     tia: {
       badge: 'Bientôt · liste d’attente ouverte',
       title: 'Tia',
@@ -117,7 +117,7 @@ const TEXT = {
         monthly: `+ dès ${euros(PRICE_AGENTS_MONTHLY, 'fr')}/mois`,
         priceNote: 'HT · projets typiques',
         benchmark: `Pour comparer : un(e) assistant(e) salarié(e) coûte environ ${euros(EMPLOYEE_MONTHLY_COST, 'fr')} par mois, charges comprises.`,
-        proof: "Chez IPSSI : des dizaines d'heures de saisie supprimées chaque semaine.",
+        proof: "Dans une école supérieure privée : des dizaines d'heures de saisie supprimées chaque semaine.",
         highlighted: true,
       },
       {
@@ -142,9 +142,9 @@ const TEXT = {
   },
   en: {
     badge: 'Our plans',
-    titleLead: 'An agent ',
-    titleAccent: 'ready to use',
-    titleTail: ', or a bespoke project.',
+    titleLead: '',
+    titleAccent: 'Bespoke',
+    titleTail: ' projects, built around your business.',
     subtitle:
       'From the initial assessment to the full system, every plan is calibrated to your organisation — never off-the-shelf.',
     highlightBadge: 'Suggested starting point',
@@ -152,7 +152,7 @@ const TEXT = {
     readyTitle: 'Ready to use',
     readyIntro: 'One agent for calls, messages, appointments and follow-ups.',
     customTitle: 'Bespoke',
-    customIntro: 'To go further: a project designed with you, around your organisation.',
+    customIntro: 'Every project is designed with you, around your organisation.',
     tia: {
       badge: 'Coming soon · waiting list open',
       title: 'Tia',
@@ -211,7 +211,7 @@ const TEXT = {
         monthly: `+ from ${euros(PRICE_AGENTS_MONTHLY, 'en')}/month`,
         priceNote: 'excl. VAT · typical projects',
         benchmark: `For comparison: a salaried assistant costs around ${euros(EMPLOYEE_MONTHLY_COST, 'en')} a month, employer charges included.`,
-        proof: 'At IPSSI: dozens of hours of data entry removed every week.',
+        proof: 'At a private higher-education school: dozens of hours of data entry removed every week.',
         highlighted: true,
       },
       {
@@ -288,6 +288,7 @@ export function OffresList() {
       {/* Prêt à l'emploi : Tia, l'offre d'entrée (liste d'attente tant qu'elle n'est pas ouverte).
           Large et en deux colonnes sur ordinateur (promesse et prix à gauche, contenu et boutons à
           droite), empilée sur mobile. Prix et numéro de démo viennent de lib/offreTia.ts. */}
+      {TIA_ON_OFFRES && (
       <section aria-labelledby="offres-ready" className="relative px-6 pb-20 pt-4 lg:px-8">
         <SectionHeading id="offres-ready" title={t.readyTitle} intro={t.readyIntro} compact />
         <motion.div
@@ -367,11 +368,18 @@ export function OffresList() {
           </div>
         </motion.div>
       </section>
+      )}
 
       {/* Sur mesure : les trois formules d'origine. La carte Agents est « allumée » comme point de
           départ conseillé (`highlighted`) ; toutes mènent à l'audit gratuit, vrai point d'entrée. */}
-      <section aria-labelledby="offres-custom" className="relative px-6 pb-16 lg:px-8">
-        <SectionHeading id="offres-custom" title={t.customTitle} intro={t.customIntro} />
+      <section aria-labelledby={TIA_ON_OFFRES ? 'offres-custom' : undefined} className={`relative px-6 pb-16 lg:px-8 ${TIA_ON_OFFRES ? '' : 'pt-10'}`}>
+        {/* Sans la carte Tia, l'intertitre « Sur mesure » répéterait le titre de la page. */}
+        {TIA_ON_OFFRES ? (
+          <SectionHeading id="offres-custom" title={t.customTitle} intro={t.customIntro} />
+        ) : (
+          // Intertitre réservé aux lecteurs d'écran : garde la hiérarchie h1 → h2 → h3 des cartes.
+          <h2 className="sr-only">{t.customTitle}</h2>
+        )}
         <div className="mx-auto grid max-w-6xl items-stretch gap-6 md:grid-cols-3">
           {formules.map((formule, index) => (
             <motion.div

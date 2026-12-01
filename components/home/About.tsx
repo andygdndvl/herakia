@@ -90,7 +90,7 @@ export function About() {
                   <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-green-subtle">
                     <Icon className="h-4 w-4 text-green-primary" />
                   </span>
-                  <h4 className="mt-3 font-display text-sm font-semibold text-text-primary">{value.title}</h4>
+                  <h3 className="mt-3 font-display text-sm font-semibold text-text-primary">{value.title}</h3>
                   <p className="mt-1 font-sans text-xs leading-relaxed text-text-secondary">{value.description}</p>
                 </div>
               );

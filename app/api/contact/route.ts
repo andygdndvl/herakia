@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { isTiaOffer } from '@/lib/offreTia';
+import { ECOLES_NEED } from '@/lib/ecoles';
 
 interface ContactPayload {
   name?: string;
@@ -46,8 +47,10 @@ export async function POST(request: Request) {
   const need = (body.need ?? '').trim();
   const message = (body.message ?? '').trim();
 
-  // Le message est facultatif pour la liste d'attente Tia (lib/offreTia.ts).
-  if (!name || !email || !phone || !need || (!message && !isTiaOffer(need))) {
+  // Le message est facultatif pour la liste d'attente Tia (lib/offreTia.ts). Le formulaire court
+  // de la page /ecoles ne demande pas de téléphone.
+  const phoneOptional = need === ECOLES_NEED;
+  if (!name || !email || (!phone && !phoneOptional) || !need || (!message && !isTiaOffer(need))) {
     return NextResponse.json(
       { error: 'Nom, email, téléphone, service et message sont requis.' },
       { status: 400 },

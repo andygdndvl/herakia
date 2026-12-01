@@ -11,23 +11,23 @@ import { useAnime, useReveal } from '@/lib/anim';
 
 const TEXT = {
   fr: {
-    eyebrow: 'Notre agent vocal',
-    title: 'Échanger avec Tia',
-    badge: 'En vedette',
+    eyebrow: 'Un agent que nous avons construit',
+    title: 'Parlez à un agent vocal conçu par Herakia',
+    badge: 'Démo en direct',
     online: 'En ligne',
     role: 'Agent d’accueil vocal',
     pitch:
-      'Parlez-lui en direct : elle cerne votre besoin, vous oriente, et peut caler un échange. La meilleure preuve de ce qu’on sait faire.',
+      'Tia est l’agent d’accueil vocal que nous avons construit pour Herakia. Parlez-lui en direct : elle cerne votre besoin, vous oriente et peut caler un échange. Nous concevons le même type d’agent pour vous, réglé sur votre activité et branché sur vos outils.',
     cta: 'Parler à Tia',
   },
   en: {
-    eyebrow: 'Our voice agent',
-    title: 'Talk with Tia',
-    badge: 'Featured',
+    eyebrow: 'An agent we built',
+    title: 'Talk to a voice agent built by Herakia',
+    badge: 'Live demo',
     online: 'Online',
     role: 'Voice intake agent',
     pitch:
-      'Talk to her live: she scopes your need, points you the right way, and can book a call. The best proof of what we can do.',
+      'Tia is the voice intake agent we built for Herakia. Talk to her live: she scopes your need, points you the right way and can book a call. We build the same kind of agent for you, set up for your business and connected to your tools.',
     cta: 'Talk to Tia',
   },
 } as const;

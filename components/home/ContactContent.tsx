@@ -587,7 +587,9 @@ export function ContactContent() {
                     error={errors.need}
                     touched={touched.need}
                     icon={<Sparkles className="h-3.5 w-3.5" />}
-                    options={[...t.serviceOptions]}
+                    // Les choix « liste d'attente Tia » ne s'affichent que pour celui qui arrive d'une
+                    // page Tia (`?offre=tia-…`) : l'offre mise en avant est l'agence sur mesure.
+                    options={t.serviceOptions.filter((o) => !isTiaOffer(o.value) || o.value === values.need)}
                     placeholder={t.placeholders.need}
                     onChange={(e) => {
                       const { value } = e.target;
