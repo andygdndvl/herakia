@@ -3,7 +3,7 @@
 import { useState, type FormEvent } from 'react';
 import { Check, Send } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
-import { trackEvent } from '@/lib/gtag';
+import { trackLead } from '@/lib/gtag';
 import { ECOLES_NEED } from '@/lib/ecoles';
 
 /**
@@ -71,7 +71,7 @@ export function EcolesForm() {
         throw new Error(data?.error ?? 'Une erreur est survenue.');
       }
       setSent(true);
-      trackEvent('generate_lead', { form_id: 'ecoles', need: ECOLES_NEED });
+      trackLead({ form_id: 'ecoles', need: ECOLES_NEED });
     } catch (err) {
       setSubmitError(
         `${err instanceof Error ? err.message : 'Une erreur est survenue.'} Réessayez ou écrivez à contact@herakia.com.`,

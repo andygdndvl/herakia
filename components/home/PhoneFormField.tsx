@@ -15,6 +15,11 @@ interface PhoneInputFieldProps {
   touched: boolean;
   icon: React.ReactNode;
   placeholder?: string;
+  /** Aide courte affichée à côté du libellé (ex. « Pour fixer le créneau »). */
+  hint?: string;
+  /** Remplace les classes du libellé et de l'aide (page d'annonces : textes plus grands). */
+  labelClassName?: string;
+  hintClassName?: string;
   onChange: (value: string | undefined) => void;
   onBlur: () => void;
 }
@@ -27,6 +32,9 @@ export function PhoneFormField({
   touched,
   icon,
   placeholder,
+  hint,
+  labelClassName,
+  hintClassName,
   onChange,
   onBlur,
 }: PhoneInputFieldProps) {
@@ -37,10 +45,11 @@ export function PhoneFormField({
     <div>
       <label
         htmlFor={id}
-        className="mb-2 flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-text-secondary"
+        className={labelClassName ?? 'mb-2 flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-text-secondary'}
       >
-        <span className="text-green-primary/70">{icon}</span>
+        {icon && <span className="text-green-primary/70">{icon}</span>}
         {label}
+        {hint && <span className={hintClassName ?? 'font-sans normal-case tracking-normal text-text-muted'}>· {hint}</span>}
       </label>
 
       <div className="relative">

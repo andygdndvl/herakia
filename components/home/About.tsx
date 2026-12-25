@@ -18,7 +18,7 @@ const TEXT = {
     values: [
       { icon: Target, title: 'Sobriété & efficacité', description: 'Pas de surcomplexité technique. Des solutions pragmatiques qui fonctionnent.' },
       { icon: Zap, title: 'IA comme levier', description: "L'IA n'est pas une fin, mais un moyen d'atteindre vos objectifs business." },
-      { icon: TrendingUp, title: 'ROI rapide', description: 'Implémentations agiles et mesurables, retour sur investissement immédiat.' },
+      { icon: TrendingUp, title: 'Gain chiffré', description: 'On estime avec vous le temps gagné, avant que vous investissiez.' },
     ],
     name: 'Andy Duval',
     role: 'Fondateur · Herakia',
@@ -35,7 +35,7 @@ const TEXT = {
     values: [
       { icon: Target, title: 'Lean & effective', description: 'No needless technical complexity. Pragmatic solutions that just work.' },
       { icon: Zap, title: 'AI as a lever', description: 'AI is not an end in itself, but a means to reach your business goals.' },
-      { icon: TrendingUp, title: 'Fast ROI', description: 'Agile, measurable implementations with an immediate return on investment.' },
+      { icon: TrendingUp, title: 'Measured gains', description: 'We estimate the time saved with you, before you invest.' },
     ],
     name: 'Andy Duval',
     role: 'Founder · Herakia',

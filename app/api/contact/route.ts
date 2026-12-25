@@ -2,6 +2,8 @@ import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { isTiaOffer } from '@/lib/offreTia';
 import { ECOLES_NEED } from '@/lib/ecoles';
+import { AGENCE_IA_NEED } from '@/lib/agenceIa';
+import { formatAdParams, sanitizeAdParams } from '@/lib/adParams';
 
 interface ContactPayload {
   name?: string;
@@ -12,6 +14,10 @@ interface ContactPayload {
   message?: string;
   /** Langue du site au moment de l'envoi, pour l'accusé de réception. Français par défaut. */
   lang?: string;
+  /** Paramètres de provenance (utm_*, et gclid, gbraid, wbraid, fbclid si accord publicitaire). */
+  tracking?: unknown;
+  /** Le visiteur a accepté les cookies publicitaires : sans cela, les identifiants de clic sont écartés. */
+  adConsent?: boolean;
   // Honeypot anti-spam : doit toujours rester vide (rempli uniquement par les bots).
   website?: string;
 }
@@ -46,11 +52,14 @@ export async function POST(request: Request) {
   const company = (body.company ?? '').trim();
   const need = (body.need ?? '').trim();
   const message = (body.message ?? '').trim();
+  const tracking = sanitizeAdParams(body.tracking, body.adConsent === true);
 
-  // Le message est facultatif pour la liste d'attente Tia (lib/offreTia.ts). Le formulaire court
-  // de la page /ecoles ne demande pas de téléphone.
+  // Le message est facultatif pour la liste d'attente Tia (lib/offreTia.ts) et pour le formulaire
+  // court de la page d'annonces /fr/agence-ia. Le formulaire court de la page /ecoles ne demande
+  // pas de téléphone.
   const phoneOptional = need === ECOLES_NEED;
-  if (!name || !email || (!phone && !phoneOptional) || !need || (!message && !isTiaOffer(need))) {
+  const messageOptional = isTiaOffer(need) || need === AGENCE_IA_NEED;
+  if (!name || !email || (!phone && !phoneOptional) || !need || (!message && !messageOptional)) {
     return NextResponse.json(
       { error: 'Nom, email, téléphone, service et message sont requis.' },
       { status: 400 },
@@ -63,20 +72,26 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'Message trop long.' }, { status: 400 });
   }
 
+  // La provenance est enregistrée à la suite du message (pas de colonne dédiée en base).
+  const trackingText = formatAdParams(tracking);
+  const storedMessage = trackingText
+    ? `${message}${message ? '\n\n' : ''}— Provenance —\n${trackingText}`
+    : message;
+
   // Deux voies indépendantes : la base (consultable dans l'admin) et l'e-mail. La demande est
   // reçue si l'une des deux aboutit : une base en pause (offre gratuite Supabase) ne doit plus
   // faire perdre de demande, comme entre fin août et le 15 octobre 2026.
   let submissionId: string | null = null;
   try {
     const submission = await prisma.contactSubmission.create({
-      data: { name, email, phone, company: company || null, need, message },
+      data: { name, email, phone, company: company || null, need, message: storedMessage },
     });
     submissionId = submission.id;
   } catch (err) {
     console.error('[contact] Échec écriture DB :', err);
   }
 
-  const emailSent = await sendEmail({ name, email, phone, company, need, message });
+  const emailSent = await sendEmail({ name, email, phone, company, need, message, trackingText });
 
   // Accusé de réception au prospect, seulement si la demande nous est bien parvenue.
   if (submissionId || emailSent) {
@@ -112,6 +127,7 @@ async function sendEmail(c: {
   company: string;
   need: string;
   message: string;
+  trackingText: string;
 }): Promise<boolean> {
   const apiKey = process.env.RESEND_API_KEY;
   const toEmail = process.env.CONTACT_TO_EMAIL || 'contact@herakia.com';
@@ -133,6 +149,7 @@ async function sendEmail(c: {
     <p><strong>Offre souhaitée :</strong> ${escapeHtml(c.need)}</p>
     <p><strong>Message :</strong></p>
     <p style="white-space:pre-wrap">${escapeHtml(c.message || '(pas de message)')}</p>
+    ${c.trackingText ? `<p><strong>Provenance :</strong></p><p style="white-space:pre-wrap">${escapeHtml(c.trackingText)}</p>` : ''}
   `;
 
   try {

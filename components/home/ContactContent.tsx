@@ -7,7 +7,7 @@ import { Badge } from '@/components/ui/Badge';
 import { useLang } from '@/components/i18n/LangProvider';
 import { isValidPhoneNumber } from 'react-phone-number-input';
 import { PhoneFormField } from './PhoneFormField';
-import { trackEvent } from '@/lib/gtag';
+import { trackLead } from '@/lib/gtag';
 import { METIERS } from '@/lib/metiers';
 import { isTiaOffer } from '@/lib/offreTia';
 
@@ -38,7 +38,7 @@ const TEXT = {
     titleAccent: 'IA',
     titleTail: '.',
     subtitle:
-      'Décrivez-nous brièvement votre besoin, votre stack actuelle et vos objectifs. Nous répondons sous 24h ouvrées avec un premier diagnostic et une proposition de créneau.',
+      'Décrivez-nous brièvement votre besoin, vos outils actuels et vos objectifs. Nous répondons sous 24h ouvrées avec un premier diagnostic et une proposition de créneau.',
     perks: ['Premier échange gratuit (30 min)', 'Réponse sous 24h ouvrées', 'Diagnostic initial offert'],
     preferEmail: 'Préférez l’email ?',
     fields: {
@@ -54,7 +54,7 @@ const TEXT = {
       email: 'jeanne@entreprise.com',
       phone: '06 12 34 56 78',
       company: 'Acme Industries',
-      need: 'Sélectionne une offre',
+      need: 'Sélectionnez une offre',
       message: 'Ex : automatiser notre qualification de leads B2B intégrée à HubSpot…',
     },
     submit: 'Envoyer le message',
@@ -432,7 +432,7 @@ export function ContactContent() {
         throw new Error(data?.error ?? t.genericError);
       }
       setSubmitted(true);
-      trackEvent('generate_lead', { form_id: 'contact', need: values.need });
+      trackLead({ form_id: 'contact', need: values.need });
     } catch (err) {
       setSubmitError(err instanceof Error ? err.message : t.genericError);
     } finally {
