@@ -4,6 +4,8 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { Check } from 'lucide-react';
 import PhoneInput from 'react-phone-number-input';
+// Drapeaux intégrés au bundle : sans cela, la librairie les charge depuis purecatamphetamine.github.io.
+import flags from 'react-phone-number-input/flags';
 // @ts-ignore - side-effect CSS import without type declarations
 import 'react-phone-number-input/style.css';
 
@@ -56,6 +58,7 @@ export function PhoneFormField({
         <PhoneInput
           id={id}
           international
+          flags={flags}
           defaultCountry="FR"
           value={value}
           onChange={onChange}

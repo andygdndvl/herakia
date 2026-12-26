@@ -207,9 +207,9 @@ export function CookieConsent() {
         <div
           role="region"
           aria-label={t.label}
-          className="[[data-cookie-choice]_&]:hidden fixed inset-x-4 bottom-4 z-50 mx-auto flex max-w-2xl flex-col gap-4 rounded-2xl border border-border-strong bg-bg-elevated p-5 shadow-2xl sm:flex-row sm:items-center sm:gap-6"
+          className="[[data-cookie-choice]_&]:hidden fixed inset-x-2 bottom-2 z-50 mx-auto flex max-w-2xl flex-col gap-2.5 rounded-xl border border-border-strong bg-bg-elevated px-3.5 py-3 shadow-2xl sm:inset-x-4 sm:bottom-4 sm:flex-row sm:items-center sm:gap-6 sm:rounded-2xl sm:p-5"
         >
-          <p className="font-sans text-sm leading-relaxed text-text-secondary">
+          <p className="font-sans text-sm leading-snug text-text-secondary sm:leading-relaxed">
             {t.text}{' '}
             <Link
               href={`/${lang}/confidentialite`}
@@ -218,12 +218,12 @@ export function CookieConsent() {
               {t.more}
             </Link>
           </p>
-          <div className="flex shrink-0 gap-3">
-            <Button variant="secondary" size="sm" onClick={() => decide('denied')}>
+          <div className="flex shrink-0 gap-2 sm:gap-3">
+            <Button variant="secondary" size="sm" className="flex-1 sm:flex-none" onClick={() => decide('denied')}>
               {t.refuse}
             </Button>
             {/* Même aspect pour les deux boutons : refuser doit être aussi simple qu'accepter. */}
-            <Button variant="secondary" size="sm" onClick={() => decide('granted')}>
+            <Button variant="secondary" size="sm" className="flex-1 sm:flex-none" onClick={() => decide('granted')}>
               {t.accept}
             </Button>
           </div>
