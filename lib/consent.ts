@@ -25,7 +25,7 @@ export const CONSENT_VERSION = ADS_ENABLED ? 2 : 1;
 export const POLICY_DATE = { fr: '25 décembre 2026', en: '25 December 2026' } as const;
 
 /** Date de la politique une fois la publicité activée : à mettre au jour de l'ajout des identifiants. */
-export const ADS_POLICY_DATE = { fr: '25 décembre 2026', en: '25 December 2026' } as const;
+export const ADS_POLICY_DATE = { fr: '26 décembre 2026', en: '26 December 2026' } as const;
 
 /** Clé du choix mémorisé dans le navigateur, et durée de validité de ce choix (6 mois, CNIL). */
 export const CONSENT_STORAGE_KEY = 'herakia-cookie-consent';
