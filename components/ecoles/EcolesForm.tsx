@@ -35,6 +35,9 @@ function valider(v: Valeurs): Partial<Record<Champ, string>> {
   return e;
 }
 
+/** Premier champ du formulaire, pour y placer le curseur depuis les boutons de la page. */
+export const ECOLES_FIRST_FIELD = 'ecoles-name';
+
 export function EcolesForm() {
   const [values, setValues] = useState<Valeurs>(VIDE);
   const [errors, setErrors] = useState<Partial<Record<Champ, string>>>({});

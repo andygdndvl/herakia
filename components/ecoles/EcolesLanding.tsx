@@ -17,29 +17,35 @@ import {
   UserCheck,
   Users,
 } from 'lucide-react';
+import Image from 'next/image';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { Button } from '@/components/ui/Button';
-import { EcolesForm } from '@/components/ecoles/EcolesForm';
+import { EcolesForm, ECOLES_FIRST_FIELD } from '@/components/ecoles/EcolesForm';
 import { useReveal } from '@/lib/anim';
 import { trackEvent } from '@/lib/gtag';
 
 /**
  * Page /ecoles : écoles privées en alternance (commerce, management) et leurs CFA.
  * Page de prospection, envoyée en lien : elle n'est liée ni du menu ni du footer.
- * L'établissement de référence n'est jamais nommé.
+ * Référence : IPSSI, comme sur l'accueil (cas validé avec le client, aucun chiffre ajouté).
  */
 
 const ANCRE_FORMULAIRE = '#diagnostic';
 
-const onCta = (location: string) => () => trackEvent('cta_click', { page: 'ecoles', location });
 
-/* ─── 1. Hero ────────────────────────────────────────────────────────────── */
+/* ─── 1. Hero (avec le formulaire) ───────────────────────────────────────── */
+
+/** Remonte au formulaire puis place le curseur dans le premier champ, une fois le défilement fait. */
+const versFormulaire = (location: string) => () => {
+  trackEvent('cta_click', { page: 'ecoles', location });
+  window.setTimeout(() => document.getElementById(ECOLES_FIRST_FIELD)?.focus({ preventScroll: true }), 600);
+};
 
 function Hero() {
   const ref = useReveal<HTMLDivElement>({ onLoad: true, delay: 100, stagger: 110 });
   return (
-    <section className="relative overflow-hidden px-6 pb-24 pt-32 lg:px-8 lg:pb-28 lg:pt-44">
+    <section className="relative overflow-hidden px-6 pb-20 pt-24 lg:px-8 lg:pb-28 lg:pt-36">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute left-1/2 top-[-120px] h-[720px] w-[1000px] max-w-none -translate-x-1/2"
@@ -48,26 +54,38 @@ function Hero() {
             'radial-gradient(closest-side, rgb(var(--green-primary) / 0.18), rgb(var(--green-primary) / 0.04) 60%, transparent)',
         }}
       />
-      <div ref={ref} className="relative mx-auto max-w-5xl text-center">
-        <p data-reveal className="eyebrow">
-          Écoles privées en alternance · CFA
-        </p>
-        <h1 data-reveal className="h-display mt-6 text-[clamp(2.25rem,4.6vw,4rem)]">
-          Rendez <span className="text-green-primary">des <span className="whitespace-nowrap">dizaines d’heures</span></span> à vos équipes admissions et
-          pédagogiques.
-        </h1>
-        <p
-          data-reveal
-          className="mx-auto mt-8 max-w-2xl font-sans text-lg leading-relaxed text-text-secondary text-balance md:text-xl"
-        >
-          Relances de candidats, dossiers incomplets, contrats d’apprentissage, planning : nos agents IA prennent le
-          répétitif. Vos équipes, elles, se consacrent aux candidats, aux apprenants et aux entreprises.
-        </p>
-        <div data-reveal className="mt-10 flex justify-center">
-          <Button href={ANCRE_FORMULAIRE} variant="primary" size="lg" onClick={onCta('hero')}>
-            Réserver un diagnostic offert
-            <ArrowRight className="h-5 w-5" aria-hidden="true" />
-          </Button>
+      <div
+        ref={ref}
+        className="relative mx-auto grid max-w-6xl items-start gap-12 lg:grid-cols-[1fr_minmax(0,30rem)] lg:gap-16"
+      >
+        <div className="text-center lg:pt-6 lg:text-left">
+          <p data-reveal className="eyebrow">
+            Écoles privées en alternance · CFA
+          </p>
+          <h1 data-reveal className="h-display mt-6 text-[clamp(2.25rem,4.6vw,4rem)] lg:text-[clamp(2.75rem,3.7vw,3.5rem)]">
+            Rendez <span className="text-green-primary">des <span className="whitespace-nowrap">dizaines d’heures</span></span> à vos équipes admissions et
+            pédagogiques.
+          </h1>
+          <p
+            data-reveal
+            className="mx-auto mt-8 max-w-2xl font-sans text-lg leading-relaxed text-text-secondary text-balance md:text-xl lg:mx-0"
+          >
+            Relances de candidats, dossiers incomplets, contrats d’apprentissage, planning : nos agents IA prennent le
+            répétitif. Vos équipes, elles, se consacrent aux candidats, aux apprenants et aux entreprises.
+          </p>
+          {/* Sur mobile, le formulaire est juste en dessous : le bouton y mène dès le premier écran. */}
+          <div data-reveal className="mt-8 flex justify-center lg:hidden">
+            <Button href={ANCRE_FORMULAIRE} variant="primary" size="lg" onClick={versFormulaire('hero')}>
+              Réserver un diagnostic offert
+              <ArrowRight className="h-5 w-5" aria-hidden="true" />
+            </Button>
+          </div>
+        </div>
+        <div id="diagnostic" data-reveal className="scroll-mt-24" aria-labelledby="diagnostic-titre">
+          <h2 id="diagnostic-titre" className="mb-4 font-mono text-sm uppercase tracking-wider text-green-primary">
+            Diagnostic offert · 30 minutes
+          </h2>
+          <EcolesForm />
         </div>
       </div>
     </section>
@@ -329,16 +347,28 @@ function Preuve() {
       <div ref={ref} className="mx-auto max-w-4xl">
         <div data-reveal className="glass-card rounded-3xl border-l-4 border-l-green-primary p-8 md:p-10">
           <span className="eyebrow">Référence</span>
-          <h2 id="preuve-titre" className="mt-4 font-display text-2xl font-semibold leading-tight text-text-primary md:text-3xl">
-            Réalisé avec un établissement d’enseignement supérieur privé.
-          </h2>
-          <p className="mt-5 font-sans text-lg leading-relaxed text-text-secondary">
-            Herakia a conçu et déployé, pour une école supérieure privée en alternance, l’outil interne de ses équipes
-            admissions et alternance : suivi des candidats et des relances, envoi des conventions en signature
-            électronique, préparation des contrats d’alternance et planning des intervenants.
+          <div className="mt-5 flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-8">
+            <Image
+              src="/logos/ipssi.png"
+              alt="IPSSI"
+              width={592}
+              height={158}
+              className="h-10 w-auto shrink-0 self-start object-contain opacity-90 brightness-0 invert sm:h-12 sm:self-center"
+            />
+            <h2 id="preuve-titre" className="font-display text-2xl font-semibold leading-tight text-text-primary md:text-3xl">
+              Réalisé avec IPSSI, groupe de formation.
+            </h2>
+          </div>
+          <p className="mt-6 font-sans text-lg leading-relaxed text-text-secondary">
+            Herakia a conçu et déployé l’outil interne des équipes admissions et alternance d’IPSSI : suivi des
+            candidats et des relances, envoi des conventions en signature électronique, préparation des contrats
+            d’alternance et planning des intervenants.
           </p>
-          <p className="mt-4 font-sans text-sm text-text-muted">
-            Le nom de l’établissement n’est pas communiqué. Une présentation détaillée est possible lors du diagnostic.
+          <p className="mt-4 font-sans text-text-primary">
+            Résultat : des dizaines d’heures de saisie supprimées chaque semaine.
+          </p>
+          <p className="mt-4 font-sans text-sm text-text-secondary">
+            Une présentation détaillée est possible lors du diagnostic.
           </p>
         </div>
       </div>
@@ -346,45 +376,42 @@ function Preuve() {
   );
 }
 
-/* ─── 7. CTA final ───────────────────────────────────────────────────────── */
+/* ─── 7. Rappel ─────────────────────────────────────────────────────────── */
 
 function CtaFinal() {
   const ref = useReveal<HTMLDivElement>({ stagger: 100 });
   return (
-    <section
-      id="diagnostic"
-      className="tier-2 relative scroll-mt-24 overflow-hidden px-6 py-28 lg:px-8"
-      aria-labelledby="diagnostic-titre"
-    >
+    <section className="tier-2 relative overflow-hidden px-6 py-24 lg:px-8 lg:py-28" aria-labelledby="rappel-titre">
       <div
         className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-green-primary to-transparent"
         aria-hidden="true"
       />
-      <div ref={ref} className="relative mx-auto grid max-w-6xl gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
-        <div>
-          <span data-reveal className="eyebrow">
-            Diagnostic offert
-          </span>
-          <h2 id="diagnostic-titre" data-reveal className="h-section mt-4">
-            Parlons de vos admissions.
-          </h2>
-          <p data-reveal className="mt-6 font-sans text-lg leading-relaxed text-text-secondary">
-            Laissez-nous vos coordonnées : nous revenons vers vous pour fixer un créneau et préparer le diagnostic avec
-            vos équipes.
-          </p>
-          <p data-reveal className="mt-6 font-sans text-text-secondary">
-            Vous préférez écrire ?{' '}
-            <a
-              href="mailto:contact@herakia.com?subject=Diagnostic%20%C3%A9cole"
-              className="text-green-primary underline underline-offset-4 hover:text-text-primary"
-            >
-              contact@herakia.com
-            </a>
-          </p>
+      <div ref={ref} className="relative mx-auto max-w-3xl text-center">
+        <span data-reveal className="eyebrow">
+          Diagnostic offert
+        </span>
+        <h2 id="rappel-titre" data-reveal className="h-section mt-4">
+          Parlons de vos admissions.
+        </h2>
+        <p data-reveal className="mt-6 font-sans text-lg leading-relaxed text-text-secondary">
+          Laissez-nous vos coordonnées : nous revenons vers vous pour fixer un créneau et préparer le diagnostic avec
+          vos équipes.
+        </p>
+        <div data-reveal className="mt-10 flex justify-center">
+          <Button href={ANCRE_FORMULAIRE} variant="primary" size="lg" onClick={versFormulaire('final')}>
+            Réserver un diagnostic offert
+            <ArrowRight className="h-5 w-5" aria-hidden="true" />
+          </Button>
         </div>
-        <div data-reveal>
-          <EcolesForm />
-        </div>
+        <p data-reveal className="mt-8 font-sans text-text-secondary">
+          Vous préférez écrire ?{' '}
+          <a
+            href="mailto:contact@herakia.com?subject=Diagnostic%20%C3%A9cole"
+            className="text-green-primary underline underline-offset-4 hover:text-text-primary"
+          >
+            contact@herakia.com
+          </a>
+        </p>
       </div>
     </section>
   );
