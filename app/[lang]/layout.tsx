@@ -1,32 +1,11 @@
 import type { Metadata, Viewport } from 'next';
-import { Syne, DM_Sans, JetBrains_Mono } from 'next/font/google';
+import { syne, dmSans, jetbrainsMono } from '../fonts';
 import '../globals.css';
 import { getDictionary, locales, isLocale, defaultLocale, type Locale } from '@/dictionaries';
 import { LangProvider } from '@/components/i18n/LangProvider';
 import { CookieConsent } from '@/components/layout/CookieConsent';
 import { AmbientBackground } from '@/components/layout/AmbientBackground';
 import { notFound } from 'next/navigation';
-
-const syne = Syne({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800'],
-  variable: '--font-syne',
-  display: 'swap',
-});
-
-const dmSans = DM_Sans({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-dm-sans',
-  display: 'swap',
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
-  weight: ['400', '500', '700'],
-  variable: '--font-jetbrains',
-  display: 'swap',
-});
 
 const SITE = 'https://herakia.com';
 
