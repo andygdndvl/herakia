@@ -359,13 +359,15 @@ function Preuve() {
               Réalisé avec IPSSI, groupe de formation.
             </h2>
           </div>
-          <p className="mt-6 font-sans text-lg leading-relaxed text-text-secondary">
-            Herakia a conçu et déployé l’outil interne des équipes admissions et alternance d’IPSSI : suivi des
+          {/*
+            Texte complet mis de côté, à remettre seulement si IPSSI le valide :
+            « Herakia a conçu et déployé l’outil interne des équipes admissions et alternance d’IPSSI : suivi des
             candidats et des relances, envoi des conventions en signature électronique, préparation des contrats
-            d’alternance et planning des intervenants.
-          </p>
-          <p className="mt-4 font-sans text-text-primary">
-            Résultat : des dizaines d’heures de saisie supprimées chaque semaine.
+            d’alternance et planning des intervenants. »
+            « Résultat : des dizaines d’heures de saisie supprimées chaque semaine. »
+          */}
+          <p className="mt-6 font-sans text-lg leading-relaxed text-text-secondary">
+            Herakia a conçu et déployé un outil interne pour ses équipes.
           </p>
           <p className="mt-4 font-sans text-sm text-text-secondary">
             Une présentation détaillée est possible lors du diagnostic.
